@@ -1,0 +1,9 @@
+name: Idea
+description: Suggest something for Found Footage
+body:
+  - type: textarea
+    attributes:
+      label: What would you like it to do?
+      description: "This is public, so please leave out private details. I read ideas when I can, but I can't promise to add them."
+    validations:
+      required: true

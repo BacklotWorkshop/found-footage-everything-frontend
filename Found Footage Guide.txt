@@ -1,0 +1,286 @@
+FOUND FOOTAGE: EVERYTHING FRONTEND
+The guide, for version 0.7.0 beta
+
+Found Footage finds your files. No shaky camera required.
+
+Found Footage is an easy, customizable search window for Everything, the free
+file finder by voidtools. Put the search options you use on your own pages and
+hide the rest. You fill in the boxes, and Everything does the searching.
+
+It finds any kind of file, not just video. It can't recover deleted files.
+
+
+CONTENTS
+  1. Setting it up
+  2. Searching
+  3. Making it yours
+  4. Sending the results elsewhere
+  5. Which versions of Everything work
+  6. Known problems and limits
+  7. Your settings and privacy
+  8. Removing Found Footage
+  9. Building it yourself
+ 10. Why I made it
+ 11. How it was made
+ 12. Thanks and license
+
+
+1. SETTING IT UP
+
+  1. Install Everything from https://www.voidtools.com/downloads/
+     Get the normal version. The "Lite" version won't work, because it can't
+     talk to other programs.
+  2. Open Everything once and let it finish listing your files.
+  3. Unzip Found Footage into a folder of its own, such as C:\FoundFootage.
+  4. Double-click FoundFootage.exe.
+
+Found Footage doesn't need administrator rights. Everything needs to be
+running before Found Footage can count matches, but it can stay hidden near
+the clock. If it isn't running, Find Now starts it.
+
+THE SMARTSCREEN WARNING
+  The first time you run Found Footage, you may see a screen that says "Windows
+  protected your PC." That's Microsoft Defender SmartScreen, a Windows
+  security feature. It appears because Found Footage is new and isn't digitally
+  signed, so Windows doesn't recognize it yet.
+
+  The screen doesn't mean Windows found a virus or other malware. It doesn't
+  prove a program is safe either, so whether to run it is your call.
+
+  On some PCs, Windows 11's Smart App Control may block Found Footage
+  completely.
+
+  Learn more:
+    Microsoft's explanation (technical)
+    https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation
+    How-To Geek's plain-English version (older, but easier to read)
+    https://www.howtogeek.com/123938/htg-explains-how-the-smartscreen-filter-works-in-windows-8
+
+
+2. SEARCHING
+
+Fill in any boxes you like and leave the rest alone. Press Enter or Find Now,
+and the results open in Everything. New Search empties all the boxes.
+
+The number of matches updates while you type. Some options are marked as slow,
+because Everything has to read the files themselves. For those, press Find Now.
+
+Hold the mouse over any box to see what it does. A few tips:
+
+  Named             Words in any order. Use "quotes" for an exact phrase,
+                    * and ? as wildcards, and | for either/or.
+  Extensions        One or more, for example: mp3 wav flac
+                    Type (none) for files without one.
+  Look in           Click the arrow to tick drives and recent folders, or type
+                    a folder. Separate several with a semicolon.
+  Newer than        Includes the day you pick.
+  Older than        Means before the day you pick.
+  File type         You can tick several groups at once.
+  Leave out         Skips anything with these words in its name. A folder
+                    path such as D:\Old\ works too.
+  Containing text   Looks inside files. Narrow the search with a folder or an
+                    extension first, or it can take a long time.
+
+All your pages together make one search. A dot on a page's tab means something
+on it is filled in.
+
+Everything only finds files on the drives it has listed. If a drive is missing,
+add it in Everything's own options.
+
+
+3. MAKING IT YOURS
+
+Press the Settings button.
+
+PAGES
+  Unused options are on the left and your pages are on the right. Drag options
+  across, into any order, onto another page's tab, or back to the list to turn
+  them off. You can also use the buttons, or the arrow keys with Ctrl to move
+  an option and Delete to remove it. You can rename the pages too.
+
+  More options to try: date created, date last opened, recently changed,
+  attributes, picture size, music tags and duplicates.
+
+  Duplicates are files that share a name or size. That doesn't prove they're
+  the same file, so check before you delete anything.
+
+  Export layout saves your pages to a small file you can keep or share. It
+  doesn't include your searches or folders. Import layout loads one.
+
+FILE GROUPS
+  Change what Audio, Video, Pictures and the others look for, or add your own.
+  Groups in italics are turned off to keep the list short. Tick Active to put
+  one in the File type list.
+
+SAVED SEARCHES
+  Use the Saved button in the main window to save a search or run one again.
+  Rename or remove them in Settings.
+
+GENERAL
+  Light or dark colors, start blank or with your last search, and the recent
+  searches list. You can also show the exact text sent to Everything, which is
+  a handy way to learn its search language.
+
+
+4. SENDING THE RESULTS ELSEWHERE
+
+SPREADSHEETS
+  Export to CSV saves a list of the matching files with their folder, size and
+  date. You can open it in Google Sheets or Excel.
+
+  A file name that starts with = + - or @ gets an apostrophe in front of it in
+  the list. That stops Excel from treating the name as a formula. Your files
+  aren't renamed.
+
+TOTAL COMMANDER
+  The Total Commander button only appears if Total Commander is installed. It
+  needs version 10.52 or newer. Total Commander is a separate shareware
+  program: https://www.ghisler.com/download.htm
+
+  - To go to a file's folder, highlight the file in the results tab and press
+    Ctrl+B.
+  - The results only show paths, because that's how Total Commander's normal
+    view lists search results. A custom columns view (Shift+F1) can show sizes
+    and dates.
+  - To get the list back, press the button again. It opens in a new tab.
+
+
+5. WHICH VERSIONS OF EVERYTHING WORK
+
+You need version 1.4.1 or newer. With anything older, Found Footage tells you
+and doesn't search, because old versions can give wrong answers without a
+warning. Settings > About shows which version you have.
+
+Found Footage was tested with Everything 1.4.1.1032 and the 1.5.0.1427 beta.
+
+Two things work differently in Everything 1.5:
+  - Duplicates only compares the files your search finds. Version 1.4 compares
+    them with everything on the PC.
+  - Recently changed only works if "Index recent changes" is on in
+    Everything's own options.
+
+If you run a second, named copy of Everything, close Found Footage and add
+this line under [Options] in FoundFootage.ini, using your copy's name:
+  Instance=name
+
+
+6. KNOWN PROBLEMS AND LIMITS
+
+  - Windows 10 hasn't been tested yet.
+  - Found Footage is in English only.
+  - The window may look slightly blurry if you move it between monitors that
+    use different scaling.
+  - Windows' High Contrast themes aren't supported yet. Found Footage uses its
+    light colors with them.
+  - If Everything has only just started, it may not answer until it has loaded
+    its list. Wait a moment and try again.
+  - Excel can only show the first 1,048,576 rows of a list.
+  - If Total Commander is running as administrator, Windows won't let Found
+    Footage send it a list.
+
+Found something else? Please report it:
+https://github.com/BacklotWorkshop/found-footage-everything-frontend/issues
+Issues are public, so check your screenshots for private file names first.
+
+Found Footage is a free hobby project. I read bug reports when I can, but I
+can't promise fixes, new features or replies.
+
+
+7. YOUR SETTINGS AND PRIVACY
+
+Found Footage never changes, moves or deletes the files it finds. It doesn't
+connect to the internet. It only opens a web page if you click a link.
+
+Your settings are in FoundFootage.ini, next to the program, so you can copy the
+whole folder to another PC. If Windows won't allow saving there, they go in
+%APPDATA%\FoundFootage instead. Settings > General shows which one is in use.
+
+That file holds your recent and saved searches. Remove it before you give your
+copy of the folder to someone else.
+
+You can turn off the recent searches list in Settings > General. To remove the
+ones already saved, press "Clear them now" there too.
+
+Lists sent to Total Commander are kept in %TEMP%\FoundFootage. Lists older
+than a week are cleared out the next time you send one.
+
+
+8. REMOVING FOUND FOOTAGE
+
+  1. Close Found Footage and delete its folder.
+  2. Press Windows+R, type %APPDATA% and press Enter. If there's a FoundFootage
+     folder, delete it.
+  3. Press Windows+R, type %TEMP% and press Enter. If there's a FoundFootage
+     folder, delete it.
+
+That's all of it, apart from any lists or layouts you exported yourself.
+Everything is a separate program and stays installed.
+
+
+9. BUILDING IT YOURSELF
+
+You don't need to install anything. The compiler comes with Windows.
+
+  1. Download the source code from GitHub and unzip it.
+  2. Open PowerShell in the source folder.
+  3. Run: powershell -ExecutionPolicy Bypass -File build.ps1
+
+What each file does:
+  App.cs            The main window
+  Core.cs           Builds the search text and talks to Everything
+  Options.cs        Every search option
+  Engine.cs         Finds Everything and checks its version
+  Settings.cs       The settings file and the original file groups
+  SettingsForm.cs   The Settings window
+  PagesTab.cs       The drag-and-drop page editor
+  Commander.cs      Sends lists to Total Commander
+  Theme.cs          Light and dark colors
+
+
+10. WHY I MADE IT
+
+I've used Locate32 for nearly two decades. It's been a lifesaver for tracking
+down hidden files, forgotten files and the ones quietly taking up way too much
+space. You fill in a few boxes, press a button and get your files.
+
+I've also tried Everything many times over the years. Its speed is amazing, but
+I never got comfortable with its advanced searches. For the way I work, there
+were too many steps between the question and the answer.
+
+So I had a bright idea: put the feel of Locate32 in front of the awesome power
+of Everything. Then I added a few toys of my own. I've been a Total Commander
+user for well over a decade, so of course it had to work with that too.
+
+
+11. HOW IT WAS MADE
+
+My ADHD brain and programming have never gotten along. I've always had ideas
+for programs, but learning to code was never going to happen.
+
+So think of me as the movie director. I knew what I wanted, made the decisions,
+did the hands-on testing and sent plenty of it back for another take. Claude,
+an AI made by Anthropic, was my crew and wrote nearly all the code.
+
+A few years ago, this would have stayed an idea in my head. Now it's a program
+you can use.
+
+It's also the first thing I've ever released. I'm a huge fan of open source,
+and I've gotten a lot out of programs that other people chose to share. Making
+Found Footage free and open source is my way of giving a little back. I hope
+you find it useful.
+
+
+12. THANKS AND LICENSE
+
+  Everything by voidtools, which does all the searching
+    https://www.voidtools.com/
+  Locate32 by Janne Huttunen, which inspired the creation of this front end
+    https://locate32.cogit.net/
+  Total Commander by Ghisler Software, which can show the results
+    https://www.ghisler.com/
+
+Found Footage isn't made or endorsed by the makers of any of these programs,
+and it doesn't include any of their files.
+
+Found Footage is free under the MIT license. Use it, change it and share it.
+Just keep the license notice with it. The full text is in the file LICENSE.

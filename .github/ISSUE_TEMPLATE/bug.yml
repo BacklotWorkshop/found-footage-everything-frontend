@@ -1,0 +1,30 @@
+name: Something isn't working
+description: Report a problem with Found Footage
+body:
+  - type: markdown
+    attributes:
+      value: "**Everything you post here is public.** Please check your text and screenshots for private file names, folder names and your own name."
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Found Footage version
+      description: "See Settings > About."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Everything version
+      description: "Also in Settings > About."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Windows version
+      placeholder: Windows 11
+    validations:
+      required: true

@@ -1,0 +1,7 @@
+# Built program, personal settings and exported lists stay out
+*.exe
+*.ini
+*.csv
+*.zip
+*.new
+*.partial
